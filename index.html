@@ -60,11 +60,11 @@
 
         <aside class="stats-panel">
           <div class="panel stats-card">
-            <div class="panel-heading"><div><p class="section-label">SESSION OVERVIEW</p><h2>Performance</h2></div><span class="mini-icon">↗</span></div>
+            <div class="panel-heading"><div><p class="section-label">SESSION OVERVIEW</p><h2>Performance</h2></div><select class="average-select" id="average-window" aria-label="Average period"><option value="ao5" selected>Ao5</option><option value="ao12">Ao12</option><option value="ao100">Ao100</option><option value="all">All</option></select></div>
             <div class="stat-grid">
               <div class="stat"><span class="stat-name">Solves</span><strong id="stat-count">0</strong></div>
               <div class="stat"><span class="stat-name">Best</span><strong id="stat-best">—</strong></div>
-              <div class="stat"><span class="stat-name">Mean</span><strong id="stat-mean">—</strong></div>
+              <div class="stat"><span class="stat-name" id="stat-average-label">Ao5</span><strong id="stat-mean">—</strong></div>
               <div class="stat"><span class="stat-name">Last</span><strong id="stat-last">—</strong></div>
             </div>
           </div>
