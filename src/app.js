@@ -156,24 +156,47 @@ function switchMode(next) {
   paintTimer(0);
   render();
 }
+let averageWindow = "ao5";
+
+function averageSample(solves) {
+  if (averageWindow === "all") return solves;
+  const count = Number(averageWindow.slice(2));
+  if (solves.length < count) return [];
+  const sorted = [...solves].sort((a, b) => a.totalMs - b.totalMs);
+  const trim = count === 100 ? 5 : 1;
+  return sorted.slice(trim, count - trim);
+}
 function average(list, key) {
   return list.length ? list.reduce((sum, s) => sum + s[key], 0) / list.length : null;
 }
+function percentage(part, total) {
+  return total > 0 && Number.isFinite(part) ? `${(part / total * 100).toFixed(1)}%` : "—";
+}
+function splitValue(solve, key) {
+  return `${format(solve[key])} (${percentage(solve[key], solve.totalMs)})`;
+}
 function render() {
   const solves = currentSolves();
+  const sample = averageSample(solves);
   const totals = solves.map(s => s.totalMs);
+  const label = averageWindow === "all" ? "All" : averageWindow.toUpperCase();
   $("stat-count").textContent = solves.length;
   $("stat-best").textContent = solves.length ? format(Math.min(...totals)) : "—";
-  $("stat-mean").textContent = solves.length ? format(average(solves, "totalMs")) : "—";
+  $("stat-average-label").textContent = label;
+  $("stat-mean").textContent = sample.length ? format(average(sample, "totalMs")) : "—";
   $("stat-last").textContent = solves.length ? format(solves[0].totalMs) : "—";
   $("history-count").textContent = solves.length;
   $("delete-last-button").disabled = solves.length === 0;
 
   if (mode === "stages") {
-    $("avg-cross").textContent = format(average(solves, "crossMs"));
-    $("avg-f2l").textContent = format(average(solves, "f2lMs"));
-    $("avg-ll").textContent = format(average(solves, "llMs"));
-    $("avg-total").textContent = format(average(solves, "totalMs"));
+    const cross = average(sample, "crossMs");
+    const f2l = average(sample, "f2lMs");
+    const ll = average(sample, "llMs");
+    const total = average(sample, "totalMs");
+    $("avg-cross").textContent = cross == null ? "—" : `${format(cross)} (${percentage(cross, total)})`;
+    $("avg-f2l").textContent = f2l == null ? "—" : `${format(f2l)} (${percentage(f2l, total)})`;
+    $("avg-ll").textContent = ll == null ? "—" : `${format(ll)} (${percentage(ll, total)})`;
+    $("avg-total").textContent = format(total);
     $("history-head").innerHTML = "<tr><th>#</th><th>Total</th><th>Cross</th><th>F2L</th><th>Last layer</th><th>Scramble</th><th>Date</th></tr>";
   } else {
     $("history-head").innerHTML = "<tr><th>#</th><th>Time</th><th>Scramble</th><th>Date</th></tr>";
@@ -192,7 +215,7 @@ function render() {
   solves.slice(0, 100).forEach((s, i) => {
     const row = document.createElement("tr");
     const values = mode === "stages"
-      ? [i + 1, format(s.totalMs), format(s.crossMs), format(s.f2lMs), format(s.llMs), s.scramble, new Date(s.date).toLocaleDateString()]
+      ? [i + 1, format(s.totalMs), splitValue(s, "crossMs"), splitValue(s, "f2lMs"), splitValue(s, "llMs"), s.scramble, new Date(s.date).toLocaleDateString()]
       : [i + 1, format(s.totalMs), s.scramble, new Date(s.date).toLocaleDateString()];
     values.forEach((value, j) => {
       const cell = document.createElement("td");
