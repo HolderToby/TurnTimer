@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <title>Turntime — Cube Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Turntime home"><span class="brand-mark">T</span><span>turntime</span></a>
+      <div class="topbar-right">
+        <span class="save-indicator"><span class="live-dot"></span> Stored in this browser</span>
+        <button class="icon-button" id="export-button" title="Export session data" aria-label="Export data">↓</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">CUBE TIMER / 3×3</p>
+          <h1>Make every turn count.</h1>
+          <p class="subtitle">A clean space to practise, track and improve.</p>
+        </div>
+        <div class="session-switch" role="tablist" aria-label="Timer mode">
+          <button class="mode-tab active" data-mode="standard" role="tab" aria-selected="true">3×3 Timer</button>
+          <button class="mode-tab" data-mode="stages" role="tab" aria-selected="false">Stage splits</button>
+        </div>
+      </section>
+
+      <section class="timer-layout">
+        <div class="timer-panel panel">
+          <div class="panel-topline">
+            <span class="section-label" id="mode-label">STANDARD SESSION</span>
+            <button class="text-button" id="new-scramble">New scramble <span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="scramble-wrap">
+            <div class="scramble" id="scramble" aria-live="polite">R U R' U' F2 D L2 B' U2 R2</div>
+            <span class="scramble-hint">3×3 scramble · generated locally</span>
+          </div>
+          <div class="timer-display" id="timer" aria-live="off">0.00</div>
+          <div class="timer-status" id="timer-status"><span class="status-dot"></span><span>Ready</span></div>
+          <div class="stage-indicators hidden" id="stage-indicators">
+            <div class="stage-chip active" data-stage="0"><span>01</span> Cross</div>
+            <div class="stage-chip" data-stage="1"><span>02</span> F2L</div>
+            <div class="stage-chip" data-stage="2"><span>03</span> Last layer</div>
+          </div>
+          <div class="timer-instructions" id="timer-instructions"><kbd>Hold SPACE</kbd> for 0.25s, release to start <span>·</span> Any key stops</div>
+          <div class="timer-actions">
+            <button class="primary-button" id="ready-button">Hold space to start</button>
+            <button class="secondary-button" id="reset-button">Reset</button>
+          </div>
+          <p class="keyboard-note">Keyboard controls are active while this page is focused.</p>
+        </div>
+
+        <aside class="stats-panel">
+          <div class="panel stats-card">
+            <div class="panel-heading"><div><p class="section-label">SESSION OVERVIEW</p><h2>Performance</h2></div><span class="mini-icon">↗</span></div>
+            <div class="stat-grid">
+              <div class="stat"><span class="stat-name">Solves</span><strong id="stat-count">0</strong></div>
+              <div class="stat"><span class="stat-name">Best</span><strong id="stat-best">—</strong></div>
+              <div class="stat"><span class="stat-name">Mean</span><strong id="stat-mean">—</strong></div>
+              <div class="stat"><span class="stat-name">Last</span><strong id="stat-last">—</strong></div>
+            </div>
+          </div>
+          <div class="panel averages-card hidden" id="stage-averages">
+            <p class="section-label">AVERAGE SPLITS</p>
+            <div class="average-row"><span>Cross</span><strong id="avg-cross">—</strong></div>
+            <div class="average-row"><span>F2L</span><strong id="avg-f2l">—</strong></div>
+            <div class="average-row"><span>Last layer</span><strong id="avg-ll">—</strong></div>
+            <div class="average-row total"><span>Total</span><strong id="avg-total">—</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="history-section panel">
+        <div class="history-header">
+          <div><p class="section-label">YOUR SESSION</p><h2>Recent solves <span id="history-count" class="count-pill">0</span></h2></div>
+          <div class="history-tools">
+            <button class="text-button" id="import-button">Import JSON</button>
+            <button class="text-button danger-text" id="clear-button">Clear session</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead id="history-head"><tr><th>#</th><th>Time</th><th>Scramble</th><th>Date</th></tr></thead>
+            <tbody id="history-body"><tr class="empty-row"><td colspan="4">Your solves will appear here.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="history-footer"><span>Sessions are kept separately for each mode.</span><span>Export regularly to back up your data.</span></div>
+      </section>
+    </main>
+    <footer><span>TURNtime <span class="footer-sep">/</span> BUILT FOR THE NEXT PB</span><span>Local-first · No account required</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
