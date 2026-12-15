@@ -291,4 +291,8 @@ $("import-file").addEventListener("change", async event => {
 });
 
 $("scramble").textContent = scramble;
+$("average-window").addEventListener("change", event => {
+  averageWindow = event.target.value;
+  render();
+});
 render();
