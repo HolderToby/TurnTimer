@@ -167,6 +167,7 @@ function render() {
   $("stat-mean").textContent = solves.length ? format(average(solves, "totalMs")) : "—";
   $("stat-last").textContent = solves.length ? format(solves[0].totalMs) : "—";
   $("history-count").textContent = solves.length;
+  $("delete-last-button").disabled = solves.length === 0;
 
   if (mode === "stages") {
     $("avg-cross").textContent = format(average(solves, "crossMs"));
@@ -238,6 +239,14 @@ $("ready-button").addEventListener("click", () => {
 });
 $("reset-button").addEventListener("click", resetTimer);
 $("export-button").addEventListener("click", () => { exportSessions(sessions); toast("Backup exported."); });
+$("delete-last-button").addEventListener("click", () => {
+  if (!currentSolves().length) return;
+  if (!confirm("Delete the most recent solve from this session? This cannot be undone.")) return;
+  currentSolves().shift();
+  persist();
+  render();
+  toast("Last solve deleted.");
+});
 $("clear-button").addEventListener("click", () => {
   if (!currentSolves().length) return;
   if (!confirm(`Clear all ${mode === "standard" ? "3×3 timer" : "stage split"} solves? This cannot be undone unless you exported a backup.`)) return;
