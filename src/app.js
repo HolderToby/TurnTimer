@@ -162,7 +162,8 @@ function averageSample(solves) {
   if (averageWindow === "all") return solves;
   const count = Number(averageWindow.slice(2));
   if (solves.length < count) return [];
-  const sorted = [...solves].sort((a, b) => a.totalMs - b.totalMs);
+  const latestWindow = solves.slice(0, count);
+  const sorted = [...latestWindow].sort((a, b) => a.totalMs - b.totalMs);
   const trim = count === 100 ? 5 : 1;
   return sorted.slice(trim, count - trim);
 }
